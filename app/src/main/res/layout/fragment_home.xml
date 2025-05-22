@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools">
+
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAlignment="center"
+                android:text="ASPETRI,\nAsosiasi Pengobat Tradisional Ramuan Indonesia"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#000000" />
+
+
+            <!-- Banner Slide -->
+            <ImageView
+                android:id="@+id/bannerSlider"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_marginBottom="16dp"
+                android:clipToPadding="false"
+                android:layout_marginTop="30dp"
+                android:src="@drawable/banner1"
+                android:scaleType="fitXY"
+                android:clipChildren="false" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAlignment="textStart"
+                android:text="Hai, Selamat Datang 😊\n"
+                android:textSize="14sp"
+                android:layout_marginTop="20dp"
+                android:textStyle="bold"
+                android:textColor="#000000" />
+
+            <!-- Menu Grid -->
+            <!-- Grid Menu ASPETRI -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:layout_marginLeft="-10dp"
+                android:orientation="vertical">
+
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:columnCount="5"
+                    android:rowCount="2"
+                    android:alignmentMode="alignMargins"
+                    android:padding="8dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginBottom="16dp"
+                    android:useDefaultMargins="true">
+
+                    <!-- Menu 1: Profil -->
+                    <LinearLayout
+                        android:id="@+id/menuProfil"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="55dp"
+                            android:layout_height="55dp"
+                            android:src="@drawable/logo"
+                            android:background="@drawable/circle_border" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Profil"
+                            android:textSize="14sp"
+                            android:textColor="#0B9444"
+                            android:gravity="center"
+                            android:layout_marginTop="6dp" />
+                    </LinearLayout>
+
+                    <!-- Menu 2: Visi & Misi -->
+                    <LinearLayout
+                        android:id="@+id/menuVisi"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="55dp"
+                            android:layout_height="55dp"
+                            android:src="@drawable/target"
+                            android:background="@drawable/circle_border"
+                            android:padding="13dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Visi &amp; Misi"
+                            android:textSize="14sp"
+                            android:textColor="#0B9444"
+                            android:gravity="center"
+                            android:layout_marginTop="6dp" />
+                    </LinearLayout>
+
+                    <!-- Menu 3: Program -->
+                    <LinearLayout
+                        android:id="@+id/menuProgram"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="55dp"
+                            android:layout_height="55dp"
+                            android:src="@drawable/partners"
+                            android:background="@drawable/circle_border"
+                            android:padding="13dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Program"
+                            android:textSize="14sp"
+                            android:textColor="#0B9444"
+                            android:gravity="center"
+                            android:layout_marginTop="6dp" />
+                    </LinearLayout>
+
+                    <!-- Menu 4: Acara -->
+                    <LinearLayout
+                        android:id="@+id/menuAcara"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="55dp"
+                            android:layout_height="55dp"
+                            android:src="@drawable/calendar"
+                            android:background="@drawable/circle_border"
+                            android:padding="13dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Acara"
+                            android:textSize="14sp"
+                            android:textColor="#0B9444"
+                            android:gravity="center"
+                            android:layout_marginTop="6dp" />
+                    </LinearLayout>
+
+                    <!-- Menu 5: Artikel -->
+                    <LinearLayout
+                        android:id="@+id/menuArtikel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="55dp"
+                            android:layout_height="55dp"
+                            android:src="@drawable/newspaper"
+                            android:background="@drawable/circle_border"
+                            android:padding="13dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Artikel"
+                            android:textSize="14sp"
+                            android:textColor="#0B9444"
+                            android:gravity="center"
+                            android:layout_marginTop="6dp" />
+                    </LinearLayout>
+
+                    <!-- Menu 6: Galeri -->
+                    <LinearLayout
+                        android:id="@+id/menuGaleri"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="55dp"
+                            android:layout_height="55dp"
+                            android:src="@drawable/galeri"
+                            android:background="@drawable/circle_border"
+                            android:padding="13dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Galeri"
+                            android:textSize="14sp"
+                            android:textColor="#0B9444"
+                            android:gravity="center"
+                            android:layout_marginTop="6dp" />
+                    </LinearLayout>
+
+                    <!-- Menu 7: Video -->
+                    <LinearLayout
+                        android:id="@+id/menuVideo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="55dp"
+                            android:layout_height="55dp"
+                            android:src="@drawable/multimedia"
+                            android:background="@drawable/circle_border"
+                            android:padding="13dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Video"
+                            android:textSize="14sp"
+                            android:textColor="#0B9444"
+                            android:gravity="center"
+                            android:layout_marginTop="6dp" />
+                    </LinearLayout>
+
+                    <!-- Menu 8: Donasi -->
+                    <LinearLayout
+                        android:id="@+id/menuDonasi"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="55dp"
+                            android:layout_height="55dp"
+                            android:src="@drawable/payment"
+                            android:background="@drawable/circle_border"
+                            android:padding="13dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Donasi"
+                            android:textSize="14sp"
+                            android:textColor="#0B9444"
+                            android:gravity="center"
+                            android:layout_marginTop="6dp" />
+                    </LinearLayout>
+
+                </GridLayout>
+
+            </LinearLayout>
+
+            <!-- Judul Acara -->
+            <TextView
+                android:text="Acara"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#000"
+                android:layout_marginBottom="8dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <!-- RecyclerView Acara -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerAcara"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                tools:listitem="@layout/list_item_acara"
+                android:nestedScrollingEnabled="false"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Judul Artikel -->
+            <TextView
+                android:text="Artikel"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#000"
+                android:layout_marginBottom="8dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <!-- RecyclerView Artikel -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerArtikel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="70dp"
+                android:nestedScrollingEnabled="false" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

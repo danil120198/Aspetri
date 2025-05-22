@@ -1,0 +1,64 @@
+package com.develovit.aspetri;
+
+import android.content.Context;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.List;
+
+public class AcaraAdapter extends RecyclerView.Adapter<AcaraAdapter.ViewHolder> {
+
+    private Context context;
+    private List<AcaraModel> acaraList;
+
+    public AcaraAdapter(Context context, List<AcaraModel> acaraList) {
+        this.context = context;
+        this.acaraList = acaraList;
+    }
+
+    @NonNull
+    @Override
+    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(context).inflate(R.layout.list_item_acara, parent, false);
+        return new ViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+        AcaraModel acara = acaraList.get(position);
+        holder.tvJudul.setText(acara.getJudul());
+        holder.tvTanggal.setText(acara.getTanggal());
+
+        holder.itemView.setOnClickListener(v -> {
+            AlertDialog.Builder builder = new AlertDialog.Builder(context);
+            builder.setTitle(acara.getJudul());
+            builder.setMessage("Tanggal: " + acara.getTanggal() + "\n\n");
+            builder.setPositiveButton("Tutup", null);
+            builder.show();
+        });
+
+        // Gambar default sudah di XML
+    }
+
+    @Override
+    public int getItemCount() {
+        return acaraList.size();
+    }
+
+    public class ViewHolder extends RecyclerView.ViewHolder {
+        TextView tvJudul, tvTanggal;
+
+        public ViewHolder(@NonNull View itemView) {
+            super(itemView);
+            tvJudul = itemView.findViewById(R.id.tvJudulAcara);
+            tvTanggal = itemView.findViewById(R.id.tvTanggalAcara);
+        }
+    }
+}
+

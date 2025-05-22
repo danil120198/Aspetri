@@ -1,0 +1,60 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="#F5FFF9"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Logo ASPETRI -->
+        <ImageView
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:src="@drawable/logo"
+            android:contentDescription="Logo ASPETRI"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Nama Aplikasi -->
+        <TextView
+            android:text="Aplikasi ASPETRI"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#164B7E"
+            android:layout_marginBottom="8dp"
+            android:gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <!-- Versi -->
+        <TextView
+            android:text="Versi 1.0"
+            android:textSize="14sp"
+            android:textColor="#666"
+            android:layout_marginBottom="20dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <!-- Deskripsi -->
+        <TextView
+            android:text="Aplikasi resmi ASPETRI (Asosiasi Pengobat Tradisional Ramuan Indonesia) yang memuat informasi penting organisasi, kegiatan, edukasi herbal, dan tata cara donasi."
+            android:textSize="14sp"
+            android:textColor="#444"
+            android:gravity="center"
+            android:layout_marginBottom="24dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <!-- Kontak -->
+        <TextView
+            android:text="Kontak Kami:\nWA: 0812-3456-7890\nEmail: admin@aspetri.or.id"
+            android:textSize="14sp"
+            android:textColor="#333"
+            android:gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+</ScrollView>
