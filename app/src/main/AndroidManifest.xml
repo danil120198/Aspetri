@@ -16,6 +16,12 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
+            android:name=".DetailEventActivity"
+            android:exported="false" />
+        <activity
+            android:name=".DetailArtikelActivity"
+            android:exported="false" />
+        <activity
             android:name=".UserProfil"
             android:exported="false" />
         <activity

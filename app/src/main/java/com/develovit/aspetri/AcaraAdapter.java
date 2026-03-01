@@ -1,6 +1,7 @@
 package com.develovit.aspetri;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -32,15 +33,17 @@ public class AcaraAdapter extends RecyclerView.Adapter<AcaraAdapter.ViewHolder> 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         AcaraModel acara = acaraList.get(position);
-        holder.tvJudul.setText(acara.getJudul());
-        holder.tvTanggal.setText(acara.getTanggal());
+        holder.tvJudul.setText(acara.getNamaEvent());
+        holder.tvTanggal.setText("Tanggal: " + acara.getTanggal());
 
         holder.itemView.setOnClickListener(v -> {
-            AlertDialog.Builder builder = new AlertDialog.Builder(context);
-            builder.setTitle(acara.getJudul());
-            builder.setMessage("Tanggal: " + acara.getTanggal() + "\n\n");
-            builder.setPositiveButton("Tutup", null);
-            builder.show();
+            Intent intent = new Intent(context, DetailEventActivity.class);
+            intent.putExtra("nama_event", acara.getNamaEvent());
+            intent.putExtra("deskripsi", acara.getDeskripsi());
+            intent.putExtra("tanggal", acara.getTanggal());
+            intent.putExtra("lokasi", acara.getLokasi());
+            intent.putExtra("status", acara.getStatus());
+            context.startActivity(intent);
         });
 
         // Gambar default sudah di XML

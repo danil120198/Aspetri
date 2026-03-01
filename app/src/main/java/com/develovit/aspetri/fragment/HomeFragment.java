@@ -7,8 +7,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -122,17 +120,35 @@ public class HomeFragment extends Fragment {
                 response -> {
                     try {
                         JSONArray arr = new JSONArray(response);
-                        for (int i = 0; i < arr.length(); i++) {
-                            JSONObject obj = arr.getJSONObject(i);
-                            String judul = obj.getString("nama_event");
-                            String tanggal = obj.getString("tanggal");
 
-                            listAcara.add(new AcaraModel(judul, tanggal));
-                            // ⛔ Batasi hanya 3 acara
-                            if (listAcara.size() >= 2) break;
+                        listAcara.clear(); // penting supaya tidak dobel saat reload
+
+                        for (int i = 0; i < arr.length(); i++) {
+
+                            JSONObject obj = arr.getJSONObject(i);
+
+                            String namaEvent = obj.optString("nama_event", "");
+                            String deskripsi = obj.optString("deskripsi", "");
+                            String tanggal = obj.optString("tanggal", "");
+                            String lokasi = obj.optString("lokasi", "");
+                            String status = obj.optString("status", "");
+
+                            listAcara.add(new AcaraModel(
+                                    namaEvent,
+                                    deskripsi,
+                                    tanggal,
+                                    lokasi,
+                                    status
+                            ));
+
+                            // ⛔ Batasi hanya 2 acara
+                            if (listAcara.size() >= 3) break;
                         }
+
                         acaraAdapter.notifyDataSetChanged();
+
                     } catch (JSONException e) {
+                        e.printStackTrace();
                         Toast.makeText(getActivity(), "Gagal parsing", Toast.LENGTH_SHORT).show();
                     }
                 },
@@ -149,18 +165,29 @@ public class HomeFragment extends Fragment {
                 response -> {
                     try {
                         JSONArray arr = new JSONArray(response);
-                        for (int i = 0; i < arr.length(); i++) {
-                            JSONObject obj = arr.getJSONObject(i);
-                            String judul = obj.getString("judul");
-                            String tanggal = obj.getString("tanggal");
+                        listArtikel.clear();
 
-                            listArtikel.add(new ArtikelModel(judul, tanggal));
-                            if (listArtikel.size() >= 3) break;
+                        for (int i = 0; i < arr.length(); i++) {
+
+                            JSONObject obj = arr.getJSONObject(i);
+
+                            String judul = obj.optString("judul", "");
+                            String isi = obj.optString("isi", "");
+                            String tanggal = obj.optString("tanggal", "");
+                            String penulis = obj.optString("penulis", "");
+
+                            listArtikel.add(new ArtikelModel(
+                                    judul,
+                                    isi,
+                                    tanggal,
+                                    penulis
+                            ));
                         }
 
                         artikelAdapter.notifyDataSetChanged();
+
                     } catch (JSONException e) {
-                        Toast.makeText(getActivity(), "Gagal parsing artikel", Toast.LENGTH_SHORT).show();
+                        e.printStackTrace();
                     }
                 },
                 error -> Toast.makeText(getActivity(), "Gagal koneksi artikel", Toast.LENGTH_SHORT).show()

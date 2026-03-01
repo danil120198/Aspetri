@@ -1,6 +1,7 @@
 package com.develovit.aspetri;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -36,11 +37,12 @@ public class ArtikelAdapter extends RecyclerView.Adapter<ArtikelAdapter.ViewHold
         holder.tvTanggal.setText("Tanggal: " + artikel.getTanggal());
 
         holder.itemView.setOnClickListener(v -> {
-            AlertDialog.Builder builder = new AlertDialog.Builder(context);
-            builder.setTitle(artikel.getJudul());
-            builder.setMessage("Tanggal: " + artikel.getTanggal() + "\n\n");
-            builder.setPositiveButton("Tutup", null);
-            builder.show();
+            Intent intent = new Intent(context, DetailArtikelActivity.class);
+            intent.putExtra("judul", artikel.getJudul());
+            intent.putExtra("isi", artikel.getIsi());
+            intent.putExtra("tanggal", artikel.getTanggal());
+            intent.putExtra("penulis", artikel.getPenulis());
+            context.startActivity(intent);
         });
     }
 
